@@ -1,0 +1,96 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+body {
+    background-color: white;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator {
+    width: 320px;
+    border-radius: 10px;
+    overflow: hidden; /* Ensures buttons don't poke out of the rounded corners */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-screen {
+    background-color: #222;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 130px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.current-operand {
+    font-size: 2.2rem;
+}
+
+.calculator-buttons {
+    display: grid;
+	
+    grid-template-columns: repeat(4, 1fr); 
+}
+
+.calculator-buttons button {
+    height: 80px;
+    width: 100%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: none;
+    margin: 0;
+    padding: 0;
+	
+    transition: background-color 0.15s ease-in-out;
+    
+    /* --- NEW: Center Text --- */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator-buttons button:hover {
+    filter: brightness(1.1); /* Slightly adjusted for lighter colors */
+}
+
+.calculator-buttons button:active {
+    filter: brightness(0.95); /* Slightly adjusted for lighter colors */
+}
+
+/* --- UPDATED: Operand button colors --- */
+button[data-number] {
+    background-color: #e6e1e1; /* Very light, white-grayish color */
+    color: #333;
+}
+
+.function {
+    background-color: #e6e1e1; /* Light gray for AC/DEL */
+    color: #333;
+}
+
+/* Operator button colors (unchanged) */
+.operator {
+    background-color: #f39c12; /* Orange */
+    color: white;
+}
+
+/* For buttons that should be wider */
+.span-two {
+    grid-column: span 2;
+}
